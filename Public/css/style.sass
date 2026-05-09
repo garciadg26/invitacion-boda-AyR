@@ -1,0 +1,664 @@
+
+@font-face
+    font-family: 'HurmeGeometricSans4-regular'
+    src: url('../fonts/HurmeGeometricSans4-Regular.eot')
+    src: url('../fonts/HurmeGeometricSans4-Regular.eot?#iefix') format('embedded-opentype'), url('../fonts/HurmeGeometricSans4-Regular.woff2') format('woff2'), url('../fonts/HurmeGeometricSans4-Regular.woff') format('woff'), url('../fonts/HurmeGeometricSans4-Regular.ttf') format('truetype'), url('../fonts/HurmeGeometricSans4-Regular.svg#HurmeGeometricSans4-Regular') format('svg')
+    font-weight: normal
+    font-style: normal
+    font-display: swap
+
+@font-face
+    font-family: '../fonts/HurmeGeometricSans4-bold'
+    src: url('../fonts/HurmeGeometricSans4-Bold.eot')
+    src: url('../fonts/HurmeGeometricSans4-Bold.eot?#iefix') format('embedded-opentype'), url('../fonts/HurmeGeometricSans4-Bold.woff2') format('woff2'), url('../fonts/HurmeGeometricSans4-Bold.woff') format('woff'), url('../fonts/HurmeGeometricSans4-Bold.ttf') format('truetype'), url('../fonts/HurmeGeometricSans4-Bold.svg#HurmeGeometricSans4-Bold') format('svg')
+    font-weight: bold
+    font-style: normal
+    font-display: swap
+
+@font-face
+    font-family: 'Calluna'
+    src: url('../fonts/Calluna-Bold.eot')
+    src: url('../fonts/Calluna-Bold.eot?#iefix') format('embedded-opentype'), url('../fonts/Calluna-Bold.woff2') format('woff2'), url('../fonts/Calluna-Bold.woff') format('woff'), url('../fonts/Calluna-Bold.ttf') format('truetype'), url('../fonts/Calluna-Bold.svg#Calluna-Bold') format('svg')
+    font-weight: bold
+    font-style: normal
+    font-display: swap
+
+@font-face
+    font-family: '../fonts/Kallimata Script'
+    src: url('../fonts/Kallimata-Script.eot')
+    src: url('../fonts/Kallimata-Script.eot?#iefix') format('embedded-opentype'), url('../fonts/Kallimata-Script.woff2') format('woff2'), url('../fonts/Kallimata-Script.woff') format('woff'), url('../fonts/Kallimata-Script.ttf') format('truetype'), url('../fonts/Kallimata-Script.svg#Kallimata-Script') format('svg')
+    font-weight: normal
+    font-style: normal
+    font-display: swap
+
+
+$ffHurmeRegular: HurmeGeometricSans4-regular
+$ffCalluna: Calluna
+$ffKallimata: Kallimata Script
+$dark: #000000
+$grey50: #E2E1DD
+$grey10: #fafafa
+$greybg: #eaeaea
+$white: #ffffff
+$gold400: #E1BC5F
+$red950: #541515
+$liverpool600: #E3348B
+$amazon500: #FF9900
+$whatsapp500: #25d366
+
+*, html, body
+    padding: 0
+    margin: 0
+
+a
+    text-decoration: none
+
+body
+    padding-top: env(safe-area-inset-top)
+    padding-bottom: env(safe-area-inset-bottom)
+    background-attachment: fixed
+    background-image: url('../img/bg-boda-c.webp')
+    background-position: center center
+    background-repeat: no-repeat
+    background-size: cover
+    font-family: $ffHurmeRegular
+    color: $dark
+    font-size: 16px
+
+.desktop, .movil
+    position: relative
+    display: flex
+    justify-content: center
+    align-items: center
+    height: 100dvh
+    height: -webkit-fill-available
+    width: 100vw
+    font-size: 2rem
+    font-weight: 300
+    text-align: center
+    line-height: 1.5
+
+.desktop
+    display: flex
+    @media only screen and (max-width: 991px)
+        display: none
+    &__qr
+        width: 100%
+        max-width: 200px
+        margin-top: 32px
+        margin-bottom: 32px
+    &__logo
+        margin-bottom: 32px
+        margin-top: 48px
+        width: 180px
+
+.section
+    display: flex
+    justify-content: center
+    align-items: center
+    min-height: 500px
+    height: 70dvh
+    // height: -webkit-fill-available
+    width: 100%
+    z-index: 1
+    &__foto
+        width: 100%
+        display: flex
+        flex-direction: row
+        align-items: center
+        gap: 16px
+    &__hero
+        // background-color: coral 
+        padding-top: 260px
+        .element__fixed
+            min-height: 768px
+    // &__hero.active
+    //     z-index: 3
+    &__programa
+        h2
+            margin-bottom: 24px
+        // background-color: purple
+    // &__programa.active
+    //     z-index: 3
+    &__invitacion
+        // background-color: lightgreen
+    // &__invitacion.active
+    //     z-index: 3
+    &__ceremonia
+        // background-color: fuchsia
+    // &__ceremonia.active
+    //     z-index: 3
+    &__salon
+        // background-color: olive
+    // &__salon.active
+    //     z-index: 3
+    &__vestimenta
+        // background-color: maroon
+    // &__vestimenta.active
+    //     z-index: 3
+    &__confirmar
+        padding-bottom: 200px
+        p
+            margin-top: 24px
+        // background-color: lightblue
+    // &__confirmar.active
+    //     z-index: 3
+
+.hero
+    &__logo
+        opacity: 1
+        transition: all .6s
+        transform-origin: top center
+        width: 140px
+        transform: scale(1)
+        transform: translateY(80px)
+    &__txt
+        opacity: 0
+    &__txt.active
+        animation-name: fadeIn
+        animation-duration: .6s
+        animation-timing-function: ease-in-out
+        animation-direction: alternate
+        animation-fill-mode: both 
+    &__txt.isActive
+        animation-name: fadeOut
+        animation-duration: .6s
+        animation-timing-function: ease-in-out
+        animation-direction: alternate
+        animation-fill-mode: both 
+    &__caption
+        margin-top: 24px
+        margin-bottom: 24px
+    &__fecha
+        width: 80%
+    &__date
+        opacity: 0
+    &__date.active
+        animation-name: fadeIn
+        animation-duration: .6s
+        animation-timing-function: ease-in-out
+        animation-direction: alternate
+        animation-fill-mode: both 
+    &__date.isActive
+        animation-name: fadeOut
+        animation-duration: .6s
+        animation-timing-function: ease-in-out
+        animation-direction: alternate
+        animation-fill-mode: both 
+
+.movil
+    position: relative
+    display: none
+    height: fit-content
+    @media only screen and (max-width: 991px)
+        display: flex
+        flex-direction: column
+        justify-content: space-between
+        width: 100%
+
+.gold
+    font-size: clamp(1.6rem, 3vw, 3rem)
+    font-weight: bold
+    line-height:1
+    text-align: center
+    background: linear-gradient(90deg, rgba(186,148,62,1) 0%, rgba(236,172,32,1) 20%, rgba(186,148,62,1) 39%, rgba(249,244,180,1) 50%, rgba(186,148,62,1) 60%, rgba(236,172,32,1) 80%, rgba(186,148,62,1) 100%)
+    -webkit-background-clip: text
+    -webkit-text-fill-color: transparent	
+    animation: shine 3s infinite
+    background-size: 200%
+    background-position: left
+
+.btn
+    font-size: 1rem
+    padding: 6px 24px
+    border-radius: 8px
+    margin-top: 24px
+    font-weight: bold
+    &__principal
+        color: $dark
+        &--ruta
+            background-color: $gold400
+    &__secundario
+        color: $dark
+        &--ruta
+            border: 2px solid $gold400
+    &__liverpool
+        color: $white
+        &--boda
+            background-color: $liverpool600
+    &__amazon
+        color: $white
+        &--boda
+            background-color: $amazon500
+    &__whatsapp
+        color: $white
+        font-weight: 400
+        &--boda
+            background-color: $whatsapp500
+        &--icono
+            position: relative
+            top: 2px
+            padding-right: 6px
+            width: 16px
+
+
+
+.tit
+    &__aside
+        text-align: start
+        width: fit-content
+        color: $white
+    &__gold
+        font-family: $ffCalluna
+        font-size: 2rem
+        margin-bottom: 12px
+        margin-top: 8px
+        &--script
+            font-family: $ffKallimata 
+            font-size: 2.4rem
+            text-align: start!important
+            text-transform: capitalize
+
+.txt
+    &__caption
+        font-size: 1rem
+    &__base
+        box-sizing: border-box
+        font-size: 1.3rem
+        margin-bottom: 16px
+        // color: $grey10
+        color: $dark
+        width: 100%
+        max-width: 400px
+        padding: 0 24px
+        line-height: 1.5
+        font-weight: 400
+        &--top
+            margin-top: 20px
+    &__sub
+        font-size: 1.6rem
+        line-height: 1.3
+        // color: $white
+        color: $dark
+    &__footer
+        position: relative
+        font-size: .8rem 
+        transition: all 0.6s ease-in-out
+        z-index: 2
+
+.bold
+    // color: $white
+    color: $dark
+    font-weight: bold
+
+
+.element
+    &__fixed
+        // background-color: blue
+        // position: fixed
+        position: relative
+        // margin: 260px 16px 0 16px
+        display: flex
+        flex-direction: column
+        justify-content: start
+        align-items: center
+        // min-height: 768px
+        width: 100%
+        max-width: 400px
+        top: 0
+        bottom: 0
+
+.programa, .invitacion, .ceremonia, .salon, .vestimenta, .confirmar
+    &__txt, &__local, &__btn, &__itemOne, &__itemTwo, , &__itemThree, &__itemFour
+        transition: all .3s
+        // opacity: 0
+    &__txt.active, &__local.active, &__btn.active, &__itemOne.active, &__itemTwo.active, &__itemThree.active, &__itemFour.active
+        animation-name: fadeIn
+        animation-duration: .6s
+        animation-timing-function: ease-in-out
+        animation-direction: alternate
+        animation-fill-mode: both 
+    &__txt.isActive, &__local.isActive, &__btn.isActive, &__itemOne.isActive, &__itemTwo.isActive, &__itemThree.isActive, &__itemFour.isActive
+        animation-name: fadeOut
+        animation-duration: .6s
+        animation-timing-function: ease-in-out
+        animation-direction: alternate
+        animation-fill-mode: both 
+    &__foto
+        transition: all .3s
+        // opacity: 0
+        width: 90px
+        height: 90px
+        margin-left: 10%
+        object-fit: contain
+        object-position: center center
+        // transform: translateY(40px)
+        &--logo
+            margin-left: 0
+    &__foto.active, &__logo.active
+        animation-name: fadeIn
+        animation-duration: .3s
+        animation-timing-function: ease-in-out
+        animation-direction: alternate
+        animation-fill-mode: both 
+    &__foto.isActive, &__logo.isActive
+        animation-name: fadeOut
+        animation-duration: .3s
+        animation-timing-function: ease-in-out
+        animation-direction: alternate
+        animation-fill-mode: both
+
+.programa
+    &__item
+        margin-top: 16px
+    &__itemOne, &__itemTwo, &__itemThree, &__itemFour
+        position: relative
+        left: 18px
+        &::before
+            position: absolute
+            top: -6px
+            left: -24px
+            content: ''
+            width: 32px
+            height: 32px
+            opacity: 1
+            background-position: center center
+            background-repeat: no-repeat
+            background-size: contain
+    &__itemOne 
+        &::before
+            background-image: url('../img/svg/icono-ceremonia.svg')
+    &__itemTwo
+        &::before
+            background-image: url('../img/svg/icono-salon.svg')
+    &__itemThree
+        &::before
+            background-image: url('../img/svg/icono-cena.svg')
+    &__itemFour
+        &::before
+            background-image: url('../img/svg/icono-party-a.svg')
+
+.invitacion, .ceremonia, .vestimenta, .salon
+    &__txt 
+        text-align: start
+        p
+            text-align: start!important
+
+.ceremonia, .invitacion
+    &__local
+        &--caption
+            margin-top: 8px
+            font-size: 1.1rem
+            line-height: 1.5
+
+.foto
+    aspect-ratio: 1/1
+    object-fit: contain
+    object-position: center center
+    margin-bottom: 20px
+
+.aside
+    position: fixed
+    width: 30px
+    height: 100%
+    left: 0
+    top: 0
+    bottom: 0
+    z-index: 25
+    &::before
+        position: absolute
+        content: ""
+        top: 200px
+        left: 10px
+        width: 2px
+        height: calc( 100% - 200px )
+        background-image: url('../img/pleca-save-date.webp')
+        background-position: center center
+        background-size: contain
+
+.header
+    position: fixed
+    width: 100%
+    height: 60px
+    z-index: 9
+    &__logo
+        position: relative
+        height: 70%
+        margin-top: 12px
+        z-index: 9
+    &__nav
+        height: 100%
+        &::before
+            position: absolute
+            top: 0
+            left: 0
+            content: ''
+            width: 100%
+            height: 100%
+            background-color: rgba(252, 255, 255, 0.5)
+            -webkit-backdrop-filter: blur(10px)
+            backdrop-filter: blur(14px)
+
+/* SLIDER INFINITO */
+.slider-container
+    // position: fixed
+    position: relative
+    top: 90px
+    width: 90%
+    height: 160px
+    // overflow-x: clip
+    box-shadow: 4px 4px 20px 0px rgba(0, 0, 0, 0.3)
+    transform-origin: top center
+    transform: scale(.8)
+    transition: all 0.6s
+    // opacity: .2
+    z-index: 4
+    &::before, &::after
+        position: absolute
+        content: ''
+        left: 0
+        width: 100%
+        background-position: bottom center
+        background-repeat: no-repeat
+        background-size: 60%
+    &::before
+        bottom: -50px
+        height: 50px
+        background-image: url('../img/svg/deco__down-a.svg')
+        background-size: 60%
+    &::after
+        // top: -22px
+        top: -26px
+        height: 30px
+        background-image: url('../img/svg/deco__top-a.svg')
+        background-size: contain
+        z-index: -1
+    .deco
+        position: absolute
+        top: 0
+        left: -1px
+        width: 101%
+        overflow: clip
+        overflow-clip-margin: content-box
+        height: fit-content
+        background: radial-gradient(circle at 100% 100%, #ffffff 0, #ffffff 3px, transparent 3px) 0% 0%/6px 6px no-repeat, radial-gradient(circle at 0 100%, #ffffff 0, #ffffff 3px, transparent 3px) 100% 0%/6px 6px no-repeat, radial-gradient(circle at 100% 0, #ffffff 0, #ffffff 3px, transparent 3px) 0% 100%/6px 6px no-repeat, radial-gradient(circle at 0 0, #ffffff 0, #ffffff 3px, transparent 3px) 100% 100%/6px 6px no-repeat, linear-gradient(#ffffff, #ffffff) 50% 50%/calc(100% - 6px) calc(100% - 12px) no-repeat, linear-gradient(#ffffff, #ffffff) 50% 50%/calc(100% - 12px) calc(100% - 6px) no-repeat, repeating-linear-gradient(90deg, #cc8c2d 0%, #f3d88a 24%, #a06c1e 49%, #cc8c2d 100%) 50% 0
+        border-radius: 6px
+        padding: 2px
+        box-sizing: border-box
+    .slider 
+        position: relative
+        display: flex
+        .slide
+            position: relative
+            min-width: 240px
+            height: 160px
+            display: flex
+            justify-content: center
+            align-items: center
+            font-size: 2rem
+            color: white
+            flex-shrink: 0
+            &::before
+                position: absolute
+                top: 0
+                left: -2px
+                content: ''
+                width: 4px
+                height: 100%
+                background: $greybg
+            img
+                width: 100%
+                height: 100%
+                object-fit: cover
+
+
+/* ANIMACIONE */
+.scroll
+    position: relative
+    left: -68px
+    top: 180px
+    height: 20px
+    font-size: 12px
+    display: flex
+    align-items: center
+    justify-content: center
+    letter-spacing: 3px
+    width: 160px
+    z-index: 2
+    margin: auto
+    transform: rotate(270deg) translateX(90px)
+    .separar 
+        -webkit-clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%)
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%)
+        .char 
+            opacity: 0
+            transform: translateX(200px)
+            transition: transform 0.5s
+    p
+        font-size: .8rem
+        margin: 0
+        font-weight: 400
+    .icon__arrow
+        margin-right: 20px
+        rotate: (180deg)
+
+/* __ANIMATION ARROW */
+.arrows
+    width: 60px
+    height: 80px
+    left: calc( 50% - 30px )
+    transform: scale(.5)
+
+.arrows path
+    width: 30px
+    height: auto
+    // stroke: $dark
+    stroke: #c88e2a
+    fill: transparent
+    stroke-width: 5px	
+    animation: arrow 2s infinite
+    -webkit-animation: arrow 2s infinite 
+
+@keyframes arrow
+    0% 
+        opacity:0
+    40% 
+        opacity:1
+    80% 
+        opacity:0
+    100% 
+        opacity:0
+
+.arrows
+    & > path.a1 
+        animation-delay:-1s
+        -webkit-animation-delay:-1s
+    & > path.a2
+        animation-delay:-0.5s
+        -webkit-animation-delay:-0.5s
+    & > path.a3 	
+        animation-delay:0s
+        -webkit-animation-delay:0s
+
+
+.footer
+    position: fixed
+    padding: 20px 0px
+    bottom: -1px
+    width: 100%
+    z-index: 9
+    &::before
+        position: absolute
+        top: 0
+        left: 0
+        content: ''
+        width: 100%
+        height: 100%
+        background-color: rgba(252, 255, 255, 0.5)
+        -webkit-backdrop-filter: blur(10px)
+        backdrop-filter: blur(14px)
+    &__btn
+        position: absolute
+        display: none
+        flex-direction: row
+        justify-content: center
+        align-items: center
+        gap: 16px
+        bottom: 0
+        // background-color: rgba(0,0,0,0.5)
+        width: 100%
+        height: 100%
+        z-index: 10
+        &--item
+            position: relative
+            width: 40px
+            height: 40px
+            opacity: 1
+            background-position: center center
+            background-repeat: no-repeat
+            background-size: 80%
+            border: 1px solid $dark
+            border-radius: 4px
+            transition: all 0.3s
+            transition-timing-function: ease-in-out
+            transform: translateY(20px)
+            opacity: 0
+            // background-color: red
+            &--white
+                width: 72px
+                border: none
+            &--ceremonia
+                background-image: url("../img/svg/icono-ceremonia.svg")
+            &--recepcion
+                transition-delay: 0.1s
+                background-image: url("../img/svg/icono-cena.svg")
+            &--cena
+                transition-delay: 0.2s
+                background-image: url("../img/svg/icono-party-a.svg")
+            &--party
+                transition-delay: 0.3s
+                background-image: url("../img/svg/icono-regalo.svg")
+    &__btn.active
+        display: flex
+
+// ANIMACIONES
+@keyframes shine 
+    to
+        background-position: right
+ 
+@keyframes fadeIn
+    from
+        opacity: 0
+        transform: translateY(-20px)
+    to
+        opacity: 1
+        transform: translateY(0)
+        
+@keyframes fadeOut
+    from
+        opacity: 1  
+        transform: translateY(0)
+    to
+        opacity: 0
+        transform: translateY(-20px)
+        
